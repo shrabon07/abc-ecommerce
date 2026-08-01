@@ -1,0 +1,28 @@
+# Render blueprint — free hosting for testing
+# 1. Push this project to a GitHub repo.
+# 2. On Render: New + -> Blueprint -> connect the repo.
+#    It will build the frontend and start the Flask app automatically.
+# 3. Set the secret env vars (DB_USER, DB_PASS, DB_NAME, JWT_SECRET)
+#    in the Render dashboard, or when creating the blueprint.
+services:
+  - type: web
+    name: abcsourcing-pos
+    runtime: python
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build"
+    startCommand: "gunicorn --chdir backend 'app:create_app()' --workers 1 --threads 4 --bind 0.0.0.0:$PORT --timeout 120"
+    envVars:
+      - key: DB_HOST
+        value: db4free.net
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: HOST
+        value: 0.0.0.0
