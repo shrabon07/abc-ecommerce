@@ -9,9 +9,11 @@ services:
     name: abcsourcing-pos
     runtime: python
     plan: free
-    buildCommand: "cd frontend && npm install && npm run build"
+    buildCommand: "cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt"
     startCommand: "gunicorn --chdir backend 'app:create_app()' --workers 1 --threads 4 --bind 0.0.0.0:$PORT --timeout 120"
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.5"
       - key: DB_HOST
         value: sql.freedb.tech
       - key: DB_PORT
