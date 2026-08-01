@@ -135,7 +135,7 @@ export default function Pos() {
             <label className="label">Search Products</label>
             <input className="input" placeholder="Name, SKU or barcode…" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div className="grid max-h-[60vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4 lg:grid-cols-5">
+          <div className="grid max-h-[60vh] grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {filtered.map((p) => (
               <button
                 key={p.id}
@@ -185,7 +185,7 @@ export default function Pos() {
             </div>
             <div>
               <label className="label">Or New Customer</label>
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <input className="input" placeholder="Name" value={walkin.name} onChange={(e) => setWalkin({ ...walkin, name: e.target.value })} />
                 <input className="input" placeholder="Phone" value={walkin.phone} onChange={(e) => setWalkin({ ...walkin, phone: e.target.value })} />
               </div>

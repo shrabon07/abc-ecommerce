@@ -20,23 +20,27 @@ export default function Cart() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-3">
           {items.map((i) => (
-            <div key={i.product_id} className="card flex items-center gap-4 p-3">
-              <img src={i.image} alt={i.name} className="h-20 w-20 rounded-md object-cover" />
-              <div className="flex-1">
-                <Link to={`/shop/${i.product_id}`} className="font-semibold text-neutral-800 hover:text-brand">
-                  {i.name}
-                </Link>
-                <div className="mt-1 text-sm font-bold text-brand">{fmt(i.price)}</div>
+            <div key={i.product_id} className="card p-3">
+              <div className="flex items-center gap-4">
+                <img src={i.image} alt={i.name} className="h-20 w-20 shrink-0 rounded-md object-cover" />
+                <div className="min-w-0 flex-1">
+                  <Link to={`/shop/${i.product_id}`} className="block truncate font-semibold text-neutral-800 hover:text-brand">
+                    {i.name}
+                  </Link>
+                  <div className="mt-1 text-sm font-bold text-brand">{fmt(i.price)}</div>
+                </div>
+                <button className="shrink-0 text-neutral-400 hover:text-red-600" onClick={() => remove(i.product_id)} aria-label="Remove">
+                  ✕
+                </button>
               </div>
-              <div className="flex items-center rounded-md border border-neutral-300">
-                <button className="px-2.5 py-1.5" onClick={() => setQty(i.product_id, i.qty - 1)}>−</button>
-                <span className="w-8 text-center text-sm font-bold">{i.qty}</span>
-                <button className="px-2.5 py-1.5" onClick={() => setQty(i.product_id, i.qty + 1)}>+</button>
+              <div className="mt-3 flex items-center justify-between border-t border-neutral-100 pt-3 sm:mt-0 sm:border-0 sm:pt-0">
+                <div className="flex items-center rounded-md border border-neutral-300">
+                  <button className="px-2.5 py-1.5" onClick={() => setQty(i.product_id, i.qty - 1)}>−</button>
+                  <span className="w-8 text-center text-sm font-bold">{i.qty}</span>
+                  <button className="px-2.5 py-1.5" onClick={() => setQty(i.product_id, i.qty + 1)}>+</button>
+                </div>
+                <div className="font-bold text-brand">{fmt(i.price * i.qty)}</div>
               </div>
-              <div className="w-20 text-right font-bold text-brand">{fmt(i.price * i.qty)}</div>
-              <button className="text-neutral-400 hover:text-red-600" onClick={() => remove(i.product_id)} aria-label="Remove">
-                ✕
-              </button>
             </div>
           ))}
         </div>

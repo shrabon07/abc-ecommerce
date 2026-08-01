@@ -145,6 +145,13 @@ export default function Navbar() {
           ))}
           <NavLinkItem to="/news" onClick={() => setOpen(false)}>News</NavLinkItem>
           <NavLinkItem to="/contact" onClick={() => setOpen(false)}>Contact</NavLinkItem>
+          {user && (
+            user.role === "admin" ? (
+              <NavLinkItem to="/admin" onClick={() => setOpen(false)}>Admin Panel</NavLinkItem>
+            ) : (
+              <NavLinkItem to="/orders" onClick={() => setOpen(false)}>My Orders</NavLinkItem>
+            )
+          )}
           {user ? (
             <button onClick={() => { setOpen(false); handleLogout(); }} className="px-3 py-2 text-left text-sm text-cream/85">
               Logout ({user.name})

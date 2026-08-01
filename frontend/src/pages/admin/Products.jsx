@@ -90,7 +90,7 @@ export default function Products() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl font-bold text-brand">Products</h1>
         <div className="flex gap-2">
-          <input className="input w-56" placeholder="Search…" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
+          <input className="input w-full sm:w-56" placeholder="Search…" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
           <button className="btn-primary" onClick={openNew}>+ Add Product</button>
         </div>
       </div>
@@ -198,7 +198,7 @@ export default function Products() {
               </div>
               <div className="sm:col-span-2">
                 <label className="label">Image</label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   {form.image && <img src={form.image.startsWith("http") ? form.image : `/api/${form.image}`} alt="" className="h-14 w-14 rounded object-cover" />}
                   <input type="file" accept="image/*" className="input" onChange={(e) => e.target.files[0] && upload(e.target.files[0])} disabled={uploading} />
                 </div>

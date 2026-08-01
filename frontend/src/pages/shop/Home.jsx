@@ -51,7 +51,7 @@ export default function Home() {
           <p className="mt-2 text-sm text-cream/70">
             Cash on delivery anywhere in Bangladesh · bKash / Nagad accepted
           </p>
-          <div className="mt-8 flex justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/shop" className="btn-gold text-base">
               Shop Now
             </Link>
@@ -146,7 +146,7 @@ export default function Home() {
         <p className="mt-2 text-cream/80">
           Delivery all over Bangladesh · Cash on Delivery available
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link to="/shop" className="btn-gold text-base">Start Shopping</Link>
           <a href="tel:+8801811015451" className="btn border border-gold/60 px-4 py-2 text-sm font-semibold text-gold hover:bg-gold hover:text-brand-darker">
             Call +880-1811-015451

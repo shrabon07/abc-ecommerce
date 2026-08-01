@@ -37,7 +37,7 @@ export default function Dashboard() {
         {cards.map((c) => (
           <div key={c.label} className={`card p-4 ${c.profit ? "border-green-200 bg-green-50/50" : ""}`}>
             <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{c.label}</div>
-            <div className={`mt-1 text-xl font-bold ${c.profit ? "text-green-700" : "text-brand"}`}>{c.value}</div>
+            <div className={`mt-1 text-lg font-bold sm:text-xl ${c.profit ? "text-green-700" : "text-brand"}`}>{c.value}</div>
             <div className="mt-1 text-[11px] text-neutral-400">{c.sub}</div>
           </div>
         ))}
@@ -104,6 +104,7 @@ export default function Dashboard() {
           <h2 className="font-display text-lg font-bold text-brand">Recent Orders</h2>
           <Link to="/admin/orders" className="btn-outline text-xs">View all</Link>
         </div>
+        <div className="overflow-x-auto">
         <table className="table-base">
           <thead>
             <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Payment</th><th>Source</th><th>Time</th></tr>
@@ -125,6 +126,7 @@ export default function Dashboard() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

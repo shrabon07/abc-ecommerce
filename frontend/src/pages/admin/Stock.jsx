@@ -42,11 +42,11 @@ export default function Stock() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div className="card p-5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-lg font-bold text-brand">Inventory</h2>
-            <input className="input w-48" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="input w-full sm:w-48" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div className="mt-3 max-h-[50vh] overflow-y-auto">
+          <div className="mt-3 max-h-[50vh] overflow-x-auto overflow-y-auto">
             <table className="table-base">
               <thead>
                 <tr><th>Product</th><th>Barcode</th><th>Stock</th><th>Value</th><th></th></tr>
@@ -70,7 +70,7 @@ export default function Stock() {
 
         <div className="card p-5">
           <h2 className="font-display text-lg font-bold text-brand">Recent Movements</h2>
-          <div className="mt-3 max-h-[50vh] overflow-y-auto">
+          <div className="mt-3 max-h-[50vh] overflow-x-auto overflow-y-auto">
             <table className="table-base">
               <thead>
                 <tr><th>Product</th><th>Type</th><th>Qty</th><th>Balance</th><th>Note</th><th>Time</th></tr>
@@ -100,7 +100,7 @@ export default function Stock() {
 
       {adjust && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-lg bg-white p-6">
+          <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-lg bg-white p-6">
             <h2 className="font-display text-lg font-bold text-brand">Adjust Stock</h2>
             <p className="mt-1 text-sm text-neutral-500">
               {adjust.name} — current: <b>{adjust.stock}</b>

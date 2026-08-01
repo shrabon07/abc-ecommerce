@@ -69,7 +69,7 @@ export default function CrudPage({
         <h1 className="font-display text-2xl font-bold text-brand">{title}</h1>
         <div className="flex gap-2">
           {searchable && (
-            <input className="input w-56" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="input w-full sm:w-56" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
           )}
           <button className="btn-primary" onClick={openNew}>+ Add</button>
         </div>

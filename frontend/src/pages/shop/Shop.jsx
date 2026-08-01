@@ -9,6 +9,7 @@ export default function Shop() {
   const [cats, setCats] = useState([]);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
 
   const q = params.get("q") || "";
   const category_id = params.get("category_id") || "";
@@ -40,6 +41,7 @@ export default function Shop() {
     if (value) next.set(key, value);
     else next.delete(key);
     next.delete("page");
+    setShowFilters(false);
     setParams(next);
   };
 
@@ -60,7 +62,15 @@ export default function Shop() {
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
-        <aside className="space-y-6">
+        <button
+          className="btn-outline mb-1 w-full justify-between lg:hidden"
+          onClick={() => setShowFilters(!showFilters)}
+        >
+          <span>Filters</span>
+          <span>{showFilters ? "−" : "+"}</span>
+        </button>
+
+        <aside className={`space-y-6 ${showFilters ? "block" : "hidden lg:block"}`}>
           <div>
             <h3 className="label">Search</h3>
             <form

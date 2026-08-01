@@ -37,7 +37,7 @@ export default function AdminOrders() {
         <h1 className="font-display text-2xl font-bold text-brand">Orders</h1>
         <div className="flex gap-2">
           <input
-            className="input w-56"
+            className="input w-full sm:w-56"
             placeholder="Search order no, name, phone…"
             defaultValue={search}
             onKeyDown={(e) => e.key === "Enter" && setParam("search", e.target.value.trim())}

@@ -25,6 +25,7 @@ export default function OrderDetail() {
 
       <div className="mt-6 grid gap-6 md:grid-cols-[1fr_300px]">
         <div className="card overflow-hidden">
+          <div className="overflow-x-auto">
           <table className="table-base">
             <thead>
               <tr><th>Product</th><th>Price</th><th>Qty</th><th className="text-right">Total</th></tr>
@@ -40,6 +41,7 @@ export default function OrderDetail() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
 
         <div className="card h-fit p-5 text-sm">
